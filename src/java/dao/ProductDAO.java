@@ -15,7 +15,7 @@ public class ProductDAO {
      * Tìm kiếm và lọc sản phẩm nâng cao (TGDD Style)
      */
     public List<Product> findAll(String keyword, Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, 
-                                 String ram, String rom, String sort) {
+                                 String ram, String rom, String os, String sort) {
         List<Product> list = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT p.*, c.name AS category_name, ");
@@ -52,6 +52,10 @@ public class ProductDAO {
             sql.append("AND p.rom LIKE ? ");
             params.add("%" + rom.trim() + "%");
         }
+        if (os != null && !os.trim().isEmpty()) {
+            sql.append("AND p.os LIKE ? ");
+            params.add("%" + os.trim() + "%");
+        }
 
         // Sắp xếp
         if (sort != null) {
@@ -82,13 +86,14 @@ public class ProductDAO {
             }
         } catch (SQLException e) {
             System.err.println("Lỗi ProductDAO.findAll: " + e.getMessage());
+            throw new RuntimeException("Lỗi database khi thêm sản phẩm: " + e.getMessage(), e);
         }
         return list;
     }
 
     // Keep compatibility signature
     public List<Product> findAll(String keyword, Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice) {
-        return findAll(keyword, categoryId, minPrice, maxPrice, null, null, null);
+        return findAll(keyword, categoryId, minPrice, maxPrice, null, null, null, null);
     }
 
     public Product findById(int id) {

@@ -71,6 +71,7 @@ public class ProductServlet extends HttpServlet {
         String maxPriceStr = request.getParameter("maxPrice");
         String ram = request.getParameter("ram");
         String rom = request.getParameter("rom");
+        String os = request.getParameter("os");
         String sort = request.getParameter("sort");
 
         // Parse categoryId
@@ -107,7 +108,7 @@ public class ProductServlet extends HttpServlet {
         ProductDAO productDAO = new ProductDAO();
         CategoryDAO categoryDAO = new CategoryDAO();
 
-        List<Product> products = productDAO.findAll(keyword, categoryId, minPrice, maxPrice, ram, rom, sort);
+        List<Product> products = productDAO.findAll(keyword, categoryId, minPrice, maxPrice, ram, rom, os, sort);
         List<Category> categories = categoryDAO.findAll();
 
         // Set attributes để truyền sang JSP

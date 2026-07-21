@@ -287,6 +287,16 @@
                             </select>
                         </div>
 
+                        <!-- Lọc Hệ điều hành (OS) -->
+                        <div class="filter-group">
+                            <label class="filter-group-title">Hệ điều hành (OS)</label>
+                            <select name="os">
+                                <option value="">Tất cả OS</option>
+                                <option value="iOS" ${param.os == 'iOS' ? 'selected' : ''}>iOS</option>
+                                <option value="Android" ${param.os == 'Android' ? 'selected' : ''}>Android</option>
+                            </select>
+                        </div>
+
                         <!-- Lọc Giá cả -->
                         <div class="filter-group">
                             <label class="filter-group-title">Khoảng giá (₫)</label>
