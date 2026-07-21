@@ -100,7 +100,8 @@ CREATE TABLE Orders (
     total_price DECIMAL(10, 2) NOT NULL,
     order_date DATETIME DEFAULT GETDATE(),
     status NVARCHAR(50) DEFAULT N'Chờ xử lý',
-    FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (discount_code) REFERENCES DiscountCodes(code) ON DELETE SET NULL
 );
 GO
 
