@@ -185,6 +185,7 @@ public class ProductDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.err.println("Lỗi ProductDAO.add: " + e.getMessage());
+            throw new RuntimeException("Lỗi database khi thêm sản phẩm: " + e.getMessage(), e);
         }
     }
 
@@ -215,6 +216,7 @@ public class ProductDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.err.println("Lỗi ProductDAO.update: " + e.getMessage());
+            throw new RuntimeException("Lỗi database khi cập nhật sản phẩm: " + e.getMessage(), e);
         }
     }
 
