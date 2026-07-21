@@ -286,6 +286,20 @@
                     <h1>Danh sách đơn hàng mua</h1>
                 </div>
 
+                <!-- Date Range Filter Form -->
+                <form method="GET" action="${pageContext.request.contextPath}/admin/orders" class="date-filter-form" style="display: flex; gap: 16px; align-items: center; background: var(--surface); padding: 16px 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap;">
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                        <label style="font-size: 13.5px; font-weight: 600; color: var(--text-muted);">Từ ngày:</label>
+                        <input type="date" name="startDate" value="${startDate}" style="padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border); font-size: 13px; outline: none; background: var(--surface); color: var(--text-main);">
+                    </div>
+                    <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                        <label style="font-size: 13.5px; font-weight: 600; color: var(--text-muted);">Đến ngày:</label>
+                        <input type="date" name="endDate" value="${endDate}" style="padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border); font-size: 13px; outline: none; background: var(--surface); color: var(--text-main);">
+                    </div>
+                    <button type="submit" style="background: var(--primary); color: white; border: none; padding: 7px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">Lọc</button>
+                    <a href="${pageContext.request.contextPath}/admin/orders" style="background: #e0e0e0; color: var(--text-main); border: none; padding: 7px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background 0.2s;">Xóa lọc</a>
+                </form>
+
                 <div class="table-card">
                     <table class="order-table">
                         <thead>

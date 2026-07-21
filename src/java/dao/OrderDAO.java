@@ -217,6 +217,46 @@ public class OrderDAO {
         return list;
     }
 
+    public List<Order> findAllFiltered(String startDate, String endDate) {
+        List<Order> list = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT o.*, u.username FROM Orders o ");
+        sql.append("JOIN Users u ON o.user_id = u.user_id ");
+        sql.append("WHERE 1=1 ");
+        
+        List<Object> params = new ArrayList<>();
+        
+        if (startDate != null && !startDate.trim().isEmpty()) {
+            sql.append("AND o.order_date >= ? ");
+            params.add(startDate + " 00:00:00");
+        }
+        if (endDate != null && !endDate.trim().isEmpty()) {
+            sql.append("AND o.order_date <= ? ");
+            params.add(endDate + " 23:59:59");
+        }
+        
+        sql.append("ORDER BY o.order_date DESC");
+        
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+             
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Order o = mapRow(rs);
+                    o.setOrderDetails(findDetailsByOrderId(o.getOrderId()));
+                    list.add(o);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Lỗi OrderDAO.findAllFiltered: " + e.getMessage());
+        }
+        return list;
+    }
+
     public boolean updateStatus(int orderId, String status) {
         String sql = "UPDATE Orders SET status = ? WHERE order_id = ?";
         try (Connection conn = DBConnection.getConnection();

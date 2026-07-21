@@ -440,8 +440,14 @@ public class AdminServlet extends HttpServlet {
     private void handleAdminOrders(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         OrderDAO orderDAO = new OrderDAO();
-        List<Order> orders = orderDAO.findAll();
+        String startDate = request.getParameter("startDate");
+        String endDate = request.getParameter("endDate");
+        
+        List<Order> orders = orderDAO.findAllFiltered(startDate, endDate);
+        
         request.setAttribute("orders", orders);
+        request.setAttribute("startDate", startDate);
+        request.setAttribute("endDate", endDate);
         request.getRequestDispatcher("/WEB-INF/views/admin/orders.jsp").forward(request, response);
     }
 
