@@ -1,0 +1,29 @@
+USE dai;
+GO
+
+INSERT INTO Products (name, price, image_url, category_id, description, screen_size, os, rear_camera, front_camera, cpu, ram, rom, battery) VALUES 
+-- Apple (Hãng ID = 1)
+(N'iPhone 16 Pro Max', 34990000, 'iphone-16-pro-max-1219-cycq-1024x1024-217855.jpg', 1, N'iPhone 16 Pro Max thiết kế Titan sa mạc mới, màn hình lớn hơn, nút Camera Control đột phá.', N'6.9 inch, Super Retina XDR OLED, 120Hz', N'iOS 18', N'Chính 48 MP & Phụ 48 MP, 12 MP', N'12 MP', N'Apple A18 Pro 6 nhân', N'8 GB', N'256 GB', N'4685 mAh, Sạc nhanh 25W'),
+(N'iPhone 16 Plus', 25990000, 'iphone-15-256gbhtml-8046-kyub-1024x1024-197356.jpg', 1, N'iPhone 16 Plus sở hữu màn hình Dynamic Island lớn 6.7 inch và nút Điều khiển Camera tiện lợi.', N'6.7 inch, Super Retina XDR OLED', N'iOS 18', N'Chính 48 MP & Phụ 12 MP', N'12 MP', N'Apple A18 Bionic 6 nhân', N'8 GB', N'128 GB', N'4561 mAh, Sạc nhanh 20W'),
+(N'iPhone 15 Pro', 24990000, 'iphone15pro.jpg', 1, N'iPhone 15 Pro viền Titan siêu nhẹ, nút Action thông minh, hiệu năng đồ họa cực đỉnh.', N'6.1 inch, Super Retina XDR OLED, 120Hz', N'iOS 17', N'Chính 48 MP & Phụ 12 MP, 12 MP', N'12 MP', N'Apple A17 Pro 6 nhân', N'8 GB', N'128 GB', N'3274 mAh, Sạc nhanh 20W'),
+(N'iPhone 14 Pro Max', 26990000, 'iphone14promax.jpg', 1, N'iPhone 14 Pro Max đột phá với Dynamic Island độc đáo, camera 48 MP siêu nét.', N'6.7 inch, Super Retina XDR OLED, 120Hz', N'iOS 16', N'Chính 48 MP & Phụ 12 MP, 12 MP', N'12 MP', N'Apple A16 Bionic 6 nhân', N'6 GB', N'128 GB', N'4323 mAh, Sạc nhanh 20W'),
+
+-- Samsung (Hãng ID = 2)
+(N'Samsung Galaxy S24 Plus', 22990000, 's24plus.jpg', 2, N'Samsung Galaxy S24+ nâng cấp màn hình QHD+ sắc nét, dung lượng pin lớn hơn cùng Galaxy AI.', N'6.7 inch, Dynamic AMOLED 2X, QHD+', N'Android 14', N'Chính 50 MP & Phụ 12 MP, 10 MP', N'12 MP', N'Exynos 2400 10 nhân', N'12 GB', N'256 GB', N'4900 mAh, Sạc nhanh 45W'),
+(N'Samsung Galaxy S23 Ultra', 21990000, 's23ultra.jpg', 2, N'Siêu phẩm camera 200 MP và Zoom 100x đỉnh cao cùng hiệu năng bền bỉ từ Snapdragon 8 Gen 2.', N'6.8 inch, Dynamic AMOLED 2X, QHD+', N'Android 13', N'Chính 200 MP & Phụ 12 MP, 10 MP, 10 MP', N'12 MP', N'Snapdragon 8 Gen 2 for Galaxy', N'8 GB', N'256 GB', N'5000 mAh, Sạc nhanh 45W'),
+(N'Samsung Galaxy Z Flip 5', 15990000, 'zflip5.jpg', 2, N'Điện thoại màn hình gập thời trang với màn hình ngoài Flex Window lớn 3.4 inch độc đáo.', N'Màn hình chính 6.7 inch, phụ 3.4 inch, Dynamic AMOLED 2X', N'Android 13', N'Chính 12 MP & Phụ 12 MP', N'10 MP', N'Snapdragon 8 Gen 2 for Galaxy', N'8 GB', N'256 GB', N'3700 mAh, Sạc nhanh 25W'),
+(N'Samsung Galaxy A35 5G', 7990000, 'a35.jpg', 2, N'Galaxy A35 sở hữu mặt lưng kính cao cấp, camera chống rung OIS và màn hình Super AMOLED 120Hz.', N'6.6 inch, Super AMOLED, Full HD+', N'Android 14', N'Chính 50 MP & Phụ 8 MP, 5 MP', N'13 MP', N'Exynos 1380 8 nhân', N'8 GB', N'128 GB', N'5000 mAh, Sạc nhanh 25W'),
+(N'Samsung Galaxy M54 5G', 10490000, 'm54.jpg', 2, N'Galaxy M54 nổi bật với camera 108 MP siêu sắc nét và dung lượng pin khổng lồ 6000 mAh.', N'6.7 inch, Super AMOLED Plus, 120Hz', N'Android 13', N'Chính 108 MP & Phụ 8 MP, 2 MP', N'32 MP', N'Exynos 1380 8 nhân', N'8 GB', N'256 GB', N'6000 mAh, Sạc nhanh 25W'),
+
+-- Xiaomi (Hãng ID = 3)
+(N'Xiaomi 14 Ultra', 29990000, 'xiaomi14ultra.jpg', 3, N'Flagship nhiếp ảnh Leica đỉnh cao với cảm biến 1 inch thay đổi khẩu độ vô cấp và 4 ống kính 50 MP.', N'6.73 inch, LTPO AMOLED, WQHD+', N'Xiaomi HyperOS (Android 14)', N'Chính 50 MP & Phụ 50 MP, 50 MP, 50 MP', N'32 MP', N'Snapdragon 8 Gen 3 8 nhân', N'16 GB', N'512 GB', N'5000 mAh, Sạc nhanh 90W'),
+(N'Xiaomi Redmi Note 13 Pro+ 5G', 9990000, 'redminote13proplus.jpg', 3, N'Thiết kế màn hình cong sang trọng, chuẩn kháng nước IP68 và camera 200 MP sắc nét.', N'6.67 inch, AMOLED, 1.5K, 120Hz', N'Android 13', N'Chính 200 MP & Phụ 8 MP, 2 MP', N'16 MP', N'MediaTek Dimensity 7200-Ultra', N'8 GB', N'256 GB', N'5000 mAh, Sạc nhanh 120W'),
+(N'Xiaomi POCO F6', 11490000, 'pocof6.jpg', 3, N'Quái thú hiệu năng phân khúc tầm trung với chip Snapdragon 8s Gen 3, màn hình AMOLED 1.5K.', N'6.67 inch, Flow AMOLED, 1.5K, 120Hz', N'Xiaomi HyperOS', N'Chính 50 MP & Phụ 8 MP', N'20 MP', N'Snapdragon 8s Gen 3 8 nhân', N'12 GB', N'256 GB', N'5000 mAh, Sạc nhanh 90W'),
+(N'Xiaomi Redmi 13C', 3090000, 'redmi13c.jpg', 3, N'Điện thoại giá rẻ quốc dân với thiết kế vuông vắn, màn hình lớn 90Hz mượt mà.', N'6.74 inch, IPS LCD, 90Hz', N'Android 13', N'Chính 50 MP & Phụ 2 MP', N'8 MP', N'MediaTek Helio G85 8 nhân', N'4 GB', N'128 GB', N'5000 mAh, Sạc nhanh 18W'),
+
+-- Oppo (Hãng ID = 4)
+(N'Oppo Find N3 5G', 41990000, 'findn3.jpg', 4, N'Siêu phẩm màn hình gập mỏng nhẹ nhất thế giới, camera Hasselblad cao cấp vượt giới hạn.', N'Màn hình chính 7.82 inch, phụ 6.31 inch, OLED', N'Android 13 (ColorOS 13)', N'Chính 48 MP & Phụ 48 MP, 64 MP', N'Màn hình ngoài 32 MP & Trong 20 MP', N'Snapdragon 8 Gen 2 8 nhân', N'16 GB', N'512 GB', N'4805 mAh, Sạc nhanh 67W'),
+(N'Oppo Reno 11 Pro 5G', 12990000, 'reno11pro.jpg', 4, N'Chuyên gia nhiếp ảnh chân dung với cụm camera 50 MP cảm biến Sony cao cấp và sạc siêu tốc SuperVOOC.', N'6.7 inch, AMOLED, Full HD+, 120Hz', N'Android 14', N'Chính 50 MP & Phụ 32 MP, 8 MP', N'32 MP', N'MediaTek Dimensity 8200 8 nhân', N'12 GB', N'512 GB', N'4600 mAh, Sạc nhanh 80W'),
+(N'Oppo A78', 6290000, 'oppoa78.jpg', 4, N'Điện thoại phổ thông thiết kế thời thượng mặt lưng chuyển màu, hỗ trợ sạc nhanh 67W.', N'6.43 inch, AMOLED, 90Hz', N'Android 13', N'Chính 50 MP & Phụ 2 MP', N'8 MP', N'Snapdragon 680 8 nhân', N'8 GB', N'256 GB', N'5000 mAh, Sạc nhanh 67W'),
+(N'Oppo A58', 4990000, 'oppoa58.jpg', 4, N'Thiết kế gọn gàng, loa kép âm lượng lớn 300% và dung lượng pin dùng cực lâu.', N'6.72 inch, LTPS LCD, Full HD+', N'Android 13', N'Chính 50 MP & Phụ 2 MP', N'8 MP', N'MediaTek Helio G85 8 nhân', N'6 GB', N'128 GB', N'5000 mAh, Sạc nhanh 33W');
+GO
