@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List" %>
-<%@ page import="model.User, model.Review, model.Comment" %>
+<%@ page import="model.User, model.Review, model.Comment, model.Product" %>
 <!DOCTYPE html>
 <html>
     <head>
@@ -401,6 +401,8 @@
             }
             List<Review> reviews = (List<Review>) request.getAttribute("reviews");
             List<Comment> comments = (List<Comment>) request.getAttribute("comments");
+            List<Product> products = (List<Product>) request.getAttribute("products");
+            Integer selectedProductId = (Integer) request.getAttribute("selectedProductId");
             String success = request.getParameter("success");
         %>
         <header>
@@ -444,6 +446,27 @@
                     <h1>Quản lý đánh giá & bình luận</h1>
                 </div>
                 <div class="content-body">
+                    <!-- Product Filter Form -->
+                    <form method="GET" action="<%= request.getContextPath() %>/admin/reviews" class="product-filter-form" style="display: flex; gap: 16px; align-items: center; background: var(--surface); padding: 16px 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap;">
+                        <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                            <label style="font-size: 13.5px; font-weight: 600; color: var(--text-muted);">Lọc theo sản phẩm:</label>
+                            <select name="productId" style="padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border); font-size: 13px; outline: none; background: var(--surface); color: var(--text-main); width: 320px;">
+                                <option value="">-- Tất cả sản phẩm --</option>
+                                <%
+                                    if (products != null) {
+                                        for (Product p : products) {
+                                            boolean isSelected = selectedProductId != null && selectedProductId.equals(p.getProductId());
+                                %>
+                                            <option value="<%= p.getProductId() %>" <%= isSelected ? "selected" : "" %>><%= p.getName() %></option>
+                                <%
+                                        }
+                                    }
+                                %>
+                            </select>
+                        </div>
+                        <button type="submit" style="background: var(--primary); color: white; border: none; padding: 7px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;">Lọc</button>
+                        <a href="<%= request.getContextPath() %>/admin/reviews" style="background: #e0e0e0; color: var(--text-main); border: none; padding: 7px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background 0.2s;">Xóa lọc</a>
+                    </form>
                     <%
                         if (success != null && "replied".equals(success)) {
                     %>

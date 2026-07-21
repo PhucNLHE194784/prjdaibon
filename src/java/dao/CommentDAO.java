@@ -186,6 +186,72 @@ public class CommentDAO {
         return list;
     }
 
+    public List<Comment> findAllRootOnlyFiltered(Integer productId) {
+        List<Comment> list = new ArrayList<>();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT c.*, u.username, u.role, p.name AS product_name, ");
+        sql.append("(SELECT COUNT(*) FROM Comments c2 WHERE c2.parent_comment_id = c.comment_id) AS reply_count, ");
+        sql.append("CASE WHEN EXISTS (");
+        sql.append("    SELECT 1 FROM Comments c4 ");
+        sql.append("    JOIN Users u4 ON c4.user_id = u4.user_id ");
+        sql.append("    WHERE (c4.parent_comment_id = c.comment_id ");
+        sql.append("           OR c4.parent_comment_id IN (SELECT c5.comment_id FROM Comments c5 WHERE c5.parent_comment_id = c.comment_id) ");
+        sql.append("           OR c4.parent_comment_id IN (SELECT c6.comment_id FROM Comments c6 WHERE c6.parent_comment_id IN (SELECT c7.comment_id FROM Comments c7 WHERE c7.parent_comment_id = c.comment_id))) ");
+        sql.append("    AND u4.role = 'ADMIN'");
+        sql.append(") AND EXISTS (");
+        sql.append("    SELECT 1 FROM Comments c3 ");
+        sql.append("    JOIN Users u3 ON c3.user_id = u3.user_id ");
+        sql.append("    WHERE (c3.parent_comment_id = c.comment_id ");
+        sql.append("           OR c3.parent_comment_id IN (SELECT c5.comment_id FROM Comments c5 WHERE c5.parent_comment_id = c.comment_id) ");
+        sql.append("           OR c3.parent_comment_id IN (SELECT c6.comment_id FROM Comments c6 WHERE c6.parent_comment_id IN (SELECT c7.comment_id FROM Comments c7 WHERE c7.parent_comment_id = c.comment_id))) ");
+        sql.append("    AND u3.role != 'ADMIN' ");
+        sql.append("    AND c3.created_at > (");
+        sql.append("        SELECT MAX(c4.created_at) FROM Comments c4 ");
+        sql.append("        JOIN Users u4 ON c4.user_id = u4.user_id ");
+        sql.append("        WHERE (c4.parent_comment_id = c.comment_id ");
+        sql.append("               OR c4.parent_comment_id IN (SELECT c5.comment_id FROM Comments c5 WHERE c5.parent_comment_id = c.comment_id) ");
+        sql.append("               OR c4.parent_comment_id IN (SELECT c6.comment_id FROM Comments c6 WHERE c6.parent_comment_id IN (SELECT c7.comment_id FROM Comments c7 WHERE c7.parent_comment_id = c.comment_id))) ");
+        sql.append("        AND u4.role = 'ADMIN'");
+        sql.append("    )");
+        sql.append(") THEN 1 ELSE 0 END AS has_new_reply ");
+        sql.append("FROM Comments c ");
+        sql.append("JOIN Users u ON c.user_id = u.user_id ");
+        sql.append("LEFT JOIN Products p ON c.product_id = p.product_id ");
+        sql.append("WHERE c.parent_comment_id IS NULL ");
+        if (productId != null) {
+            sql.append("AND c.product_id = ? ");
+        }
+        sql.append("ORDER BY c.created_at DESC");
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            if (productId != null) {
+                ps.setInt(1, productId);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Comment c = new Comment();
+                    c.setCommentId(rs.getInt("comment_id"));
+                    c.setUserId(rs.getInt("user_id"));
+                    c.setProductId(rs.getInt("product_id"));
+                    c.setContent(rs.getString("content"));
+                    c.setParentCommentId(null);
+                    c.setLikeCount(rs.getInt("like_count"));
+                    c.setCreatedAt(rs.getTimestamp("created_at"));
+                    c.setUsername(rs.getString("username"));
+                    c.setUserRole(rs.getString("role"));
+                    c.setProductName(rs.getString("product_name"));
+                    c.setReplyCount(rs.getInt("reply_count"));
+                    c.setHasNewReply(rs.getInt("has_new_reply") == 1);
+                    list.add(c);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Lỗi CommentDAO.findAllRootOnlyFiltered: " + e.getMessage());
+        }
+        return list;
+    }
+
     public Comment findById(int commentId) {
         String sql = "SELECT c.*, u.username, u.role, p.name AS product_name "
                 + "FROM Comments c "

@@ -300,12 +300,26 @@ public class AdminServlet extends HttpServlet {
             throws ServletException, IOException {
         ReviewDAO reviewDAO = new ReviewDAO();
         CommentDAO commentDAO = new CommentDAO();
+        ProductDAO productDAO = new ProductDAO();
         
-        List<Review> reviews = reviewDAO.findAllRootOnly();
-        List<Comment> comments = commentDAO.findAllRootOnly();
+        String productIdStr = request.getParameter("productId");
+        Integer productId = null;
+        if (productIdStr != null && !productIdStr.trim().isEmpty()) {
+            try {
+                productId = Integer.parseInt(productIdStr);
+            } catch (NumberFormatException e) {
+                // ignore
+            }
+        }
+        
+        List<Review> reviews = reviewDAO.findAllRootOnlyFiltered(productId);
+        List<Comment> comments = commentDAO.findAllRootOnlyFiltered(productId);
+        List<model.Product> products = productDAO.findAll(null, null, null, null);
         
         request.setAttribute("reviews", reviews);
         request.setAttribute("comments", comments);
+        request.setAttribute("products", products);
+        request.setAttribute("selectedProductId", productId);
         
         request.getRequestDispatcher("/WEB-INF/views/admin/reviews.jsp").forward(request, response);
     }
